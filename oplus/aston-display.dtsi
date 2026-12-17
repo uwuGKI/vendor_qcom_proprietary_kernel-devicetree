@@ -3,11 +3,11 @@
  * Aston (OnePlus Ace 3 / 12R, 23801 & 23861) SDE Display + BOE AA551 P 3 A0004 120Hz DSC CMD Panel + Pixelworks Iris7p
  */
 #include <dt-bindings/iio/qcom,spmi-adc5-gen3-pmk8550.h>
-#include "../qcom/display/display/kalama-sde-display-mtp.dtsi"
-#include "../qcom/display/oplus/kalama-display-overlay-common.dtsi"
-#include "../qcom/display/oplus/aston-23801-display-kalama-overlay.dtsi"
-#include "../qcom/display/oplus/pxlw-iris7p-kalama-common.dtsi"
-#include "../qcom/display/oplus/pxlw-aston/dsi-panel-pxlw-iris7p.dtsi"
+#include <display/kalama-sde-display-mtp.dtsi>
+#include <oplus/kalama-display-overlay-common.dtsi>
+#include <oplus/aston-23801-display-kalama-overlay.dtsi>
+#include <oplus/pxlw-iris7p-kalama-common.dtsi>
+#include <oplus/pxlw-aston/dsi-panel-pxlw-iris7p.dtsi>
 
 /*
  * Map continuous-splash framebuffer (0xb8000000..0xbab00000) as IOMMU_RESV_DIRECT

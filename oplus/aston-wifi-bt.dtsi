@@ -9,8 +9,8 @@
  *   standard PCI dma-ranges on &pcie0 so MHI ring/firmware IOVAs stay inside
  *   0xa0000000..0xafffffff instead of top-down 0xfffff000.
  */
-#include "../qcom/wlan/kalama-cnss.dtsi"
-#include "../qcom/bt/kalama-bt.dtsi"
+#include <kalama-cnss.dtsi>
+#include <kalama-bt.dtsi>
 
 &pcie0 {
 	/* Note: &soc has #address-cells = <1>, so dma-ranges is 3 + 1 + 2 = 6 cells */

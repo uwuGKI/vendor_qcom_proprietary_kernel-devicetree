@@ -3907,7 +3907,7 @@
 };
 //#endif /* OPLUS_ARCH_EXTENDS */
 
-#include "video/kalama-vidc.dtsi"
+#include <kalama-vidc.dtsi>
 
 &msm_vidc {
 	status = "disabled";

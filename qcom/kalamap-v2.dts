@@ -10,5 +10,5 @@
 
 #include <dt-bindings/clock/qcom,aop-qmp.h>
 #include <dt-bindings/clock/qcom,gpucc-kalama.h>
-#include "graphics/gpu/kalama-v2-gpu.dtsi"
-#include "graphics/gpu/kalama-v2-gpu-pwrlevels.dtsi"
+#include <gpu/kalama-v2-gpu.dtsi>
+#include <gpu/kalama-v2-gpu-pwrlevels.dtsi>

@@ -4,4 +4,4 @@
 #include <dt-bindings/interconnect/qcom,kalama.h>
 #include <dt-bindings/clock/qcom,gcc-kalama.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
-#include "../qcom/data/kalama-ipa.dtsi"
+#include <kalama-ipa.dtsi>

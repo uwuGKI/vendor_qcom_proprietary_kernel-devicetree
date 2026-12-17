@@ -134,5 +134,5 @@
 	status = "okay";
 };
 
-#include "../qcom/camera/kalama-camera.dtsi"
-#include "../qcom/camera/oplus/astondomastic_camera_overlay_common-T0.dtsi"
+#include <kalama-camera.dtsi>
+#include <oplus/astondomastic_camera_overlay_common-T0.dtsi>

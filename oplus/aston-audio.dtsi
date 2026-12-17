@@ -2,10 +2,10 @@
 /*
  * Aston (OnePlus Ace 3 / 23801 & 23861) ASoC Audio (SPF/GPR/Q6/SWR/LPASS/WCD938x + Dual NXP TFA98xx)
  */
-#include "../qcom/audio/kalama-audio.dtsi"
-#include "../qcom/audio/kalama-audio-mtp.dtsi"
-#include "../qcom/audio/oplus/kalama-audio-overlay-common.dtsi"
-#include "../qcom/audio/oplus/aston-23801-audio-kalama-overlay.dtsi"
+#include <kalama-audio.dtsi>
+#include <kalama-audio-mtp.dtsi>
+#include <oplus/kalama-audio-overlay-common.dtsi>
+#include <oplus/aston-23801-audio-kalama-overlay.dtsi>
 
 &kalama_snd {
 	/* Disable DP external display audio while running on simpledrm without msm_ext_disp */
