@@ -133,6 +133,6 @@
 	size = <0x0 0x240000>;
 	pmsg-size = <0x200000>;
 	console-size = <0x40000>;
-	mem-type = <2>;
+	mem-type = <0>;
 };
 /* #endif OPLUS_FEATURE_DUMP_DEVICE_INFO */

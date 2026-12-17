@@ -44,12 +44,11 @@
 };
 
 &usb0 {
-/delete-property/ extcon;
-	dwc3@a600000 {
-		usb-phy = <&eusb2_phy0>, <&usb_nop_phy>;
-		maximum-speed = "high-speed";
-		dr_mode = "otg";
-	};
+	maximum-speed = "high-speed";
+	dr_mode = "otg";
+	usb-role-switch;
+	role-switch-default-mode = "peripheral";
+	status = "okay";
 };
 
 &usb_qmp_dp_phy {

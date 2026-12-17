@@ -571,6 +571,9 @@
 };
 
 &pm8550b_gpios {
+	pinctrl-names = "default";
+	pinctrl-0 = <&switch_ctrl_ap &vphy_switch_normal>;
+
 	usbtemp_l_gpio_default: usbtemp_l_gpio_default {
 		pins = "gpio5"; //GPIO 5
 		function = "normal"; //normal

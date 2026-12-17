@@ -585,6 +585,19 @@
 };
 
 &pm8550b_gpios {
+	pinctrl-names = "default";
+	pinctrl-0 = <&dpdm_gpio_mux &dpdm_switch_ap &switch_ctrl_ap>;
+
+	/*
+	 * Keep both lines in GPIO mode and low for USB before the switch
+	 * probes. Only the PMIC owns the mux. The switch changes pinconf
+	 * levels without claiming the same mux a second time.
+	 */
+	dpdm_gpio_mux: dpdm-gpio-mux {
+		pins = "gpio2", "gpio8";
+		function = "normal";
+	};
+
 	usbtemp_l_gpio_default: usbtemp_l_gpio_default {
 		pins = "gpio5"; //GPIO 5
 		function = "normal"; //normal
@@ -607,7 +620,6 @@
 
 	dpdm_switch_vooc: dpdm_switch_vooc {
 		pins = "gpio2";
-		function = "normal";
 		bias-disable;
 		power-source = <0>;
 		output-high;
@@ -616,7 +628,6 @@
 
 	dpdm_switch_ufcs: dpdm_switch_ufcs {
 		pins = "gpio2";
-		function = "normal";
 		bias-disable;
 		power-source = <0>;
 		output-high;
@@ -625,7 +636,6 @@
 
 	dpdm_switch_ap: dpdm_switch_ap {
 		pins = "gpio2";
-		function = "normal";
 		bias-disable;
 		power-source = <0>;
 		output-low;
@@ -634,7 +644,6 @@
 
 	switch_ctrl_vooc: switch_ctrl_vooc {
 		pins = "gpio8";
-		function = "normal";
 		bias-disable;
 		power-source = <0>;
 		output-high;
@@ -643,7 +652,6 @@
 
 	switch_ctrl_ufcs: switch_ctrl_ufcs {
 		pins = "gpio8";
-		function = "normal";
 		bias-disable;
 		power-source = <0>;
 		output-high;
@@ -652,7 +660,6 @@
 
 	switch_ctrl_ap: switch_ctrl_ap {
 		pins = "gpio8";
-		function = "normal";
 		bias-disable;
 		power-source = <0>;
 		output-low;
