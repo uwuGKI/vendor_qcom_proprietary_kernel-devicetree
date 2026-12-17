@@ -50,7 +50,7 @@
 };
 
 &ufsphy_mem {
-	compatible = "qcom,ufs-phy-qmp-v4-kalama";
+	compatible = "qcom,sm8550-qmp-ufs-phy", "qcom,ufs-phy-qmp-v4-kalama";
 
 	/* VDDA_UFS_CORE */
 	vdda-phy-supply = <&pm_v6d_l1>;
@@ -166,13 +166,25 @@
 		 0x5 0x57>;
 };
 
+&pm8550b_eusb2_repeater {
+	vdd18-supply = <&L15B>;
+	vdd3-supply = <&L5B>;
+	qcom,tune-usb2-amplitude = /bits/ 8 <0x0f>;
+	qcom,tune-usb2-disc-thres = /bits/ 8 <0x06>;
+	qcom,tune-usb2-preem = /bits/ 8 <0x07>;
+};
+
 &eusb2_phy0 {
-	dummy-supply = <&pm8550b_eusb2_repeater>;
-	usb-repeater = <&pm8550b_eusb2_repeater>;
+	phys = <&pm8550b_eusb2_repeater>;
+	status = "okay";
 };
 
 &usb0 {
+	dr_mode = "otg";
 	usb-role-switch;
+	role-switch-default-mode = "peripheral";
+	maximum-speed = "high-speed";
+	status = "okay";
 	port {
 		usb_port0: endpoint {
 			remote-endpoint = <&usb_port0_connector>;
@@ -182,6 +194,11 @@
 
 &ucsi {
 	connector {
+		compatible = "usb-c-connector";
+		label = "USB-C";
+		power-role = "dual";
+		data-role = "dual";
+		try-power-role = "sink";
 		port {
 			usb_port0_connector: endpoint {
 				remote-endpoint = <&usb_port0>;

@@ -20,8 +20,10 @@
 
 	/* GPI Instance */
 	gpi_dma1: qcom,gpi-dma@a00000  {
-		compatible = "qcom,gpi-dma";
-		#dma-cells = <5>;
+		compatible = "qcom,sm6350-gpi-dma", "qcom,gpi-dma";
+		#dma-cells = <3>;
+		dma-channels = <12>;
+		dma-channel-mask = <0x1e>;
 		reg = <0xa00000  0x60000>;
 		reg-names = "gpi-top";
 		iommus = <&apps_smmu 0xb6 0x0>;
@@ -84,12 +86,12 @@
 		};
 
 		qupv3_se0_i2c: i2c@a80000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa80000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 353 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -99,8 +101,8 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se0_i2c_sda_active>, <&qupv3_se0_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se0_i2c_sleep>;
-			dmas = <&gpi_dma1 0 0 3 64 0>,
-				<&gpi_dma1 1 0 3 64 0>;
+			dmas = <&gpi_dma1 0 0 3>,
+				<&gpi_dma1 1 0 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
@@ -110,7 +112,7 @@
 			compatible = "qcom,geni-i3c";
 			reg = <0xa80000 0x4000>,
 				<0xec90000 0x10000>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -131,13 +133,13 @@
 		};
 
 		qupv3_se0_spi: spi@a80000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa80000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 353 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -148,20 +150,20 @@
 			pinctrl-0 = <&qupv3_se0_spi_mosi_active>, <&qupv3_se0_spi_miso_active>,
 				<&qupv3_se0_spi_clk_active>, <&qupv3_se0_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se0_spi_sleep>;
-			dmas = <&gpi_dma1 0 0 1 64 0>,
-				<&gpi_dma1 1 0 1 64 0>;
+			dmas = <&gpi_dma1 0 0 1>,
+				<&gpi_dma1 1 0 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se1_i2c: i2c@a84000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa84000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -171,8 +173,8 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se1_i2c_sda_active>, <&qupv3_se1_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se1_i2c_sleep>;
-			dmas = <&gpi_dma1 0 1 3 64 0>,
-				<&gpi_dma1 1 1 3 64 0>;
+			dmas = <&gpi_dma1 0 1 3>,
+				<&gpi_dma1 1 1 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
@@ -182,7 +184,7 @@
 			compatible = "qcom,geni-i3c";
 			reg = <0xa84000 0x4000>,
 				<0xeca0000 0x10000>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -203,13 +205,13 @@
 		};
 
 		qupv3_se1_spi: spi@a84000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa84000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -220,20 +222,20 @@
 			pinctrl-0 = <&qupv3_se1_spi_mosi_active>, <&qupv3_se1_spi_miso_active>,
 				<&qupv3_se1_spi_clk_active>, <&qupv3_se1_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se1_spi_sleep>;
-			dmas = <&gpi_dma1 0 1 1 64 0>,
-				<&gpi_dma1 1 1 1 64 0>;
+			dmas = <&gpi_dma1 0 1 1>,
+				<&gpi_dma1 1 1 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se2_i2c: i2c@a88000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa88000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -243,20 +245,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se2_i2c_sda_active>, <&qupv3_se2_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se2_i2c_sleep>;
-			dmas = <&gpi_dma1 0 2 3 64 0>,
-				<&gpi_dma1 1 2 3 64 0>;
+			dmas = <&gpi_dma1 0 2 3>,
+				<&gpi_dma1 1 2 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se2_spi: spi@a88000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa88000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -267,20 +269,20 @@
 			pinctrl-0 = <&qupv3_se2_spi_mosi_active>, <&qupv3_se2_spi_miso_active>,
 				<&qupv3_se2_spi_clk_active>, <&qupv3_se2_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se2_spi_sleep>;
-			dmas = <&gpi_dma1 0 2 1 64 0>,
-				<&gpi_dma1 1 2 1 64 0>;
+			dmas = <&gpi_dma1 0 2 1>,
+				<&gpi_dma1 1 2 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se3_i2c: i2c@a8c000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa8c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -290,20 +292,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se3_i2c_sda_active>, <&qupv3_se3_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se3_i2c_sleep>;
-			dmas = <&gpi_dma1 0 3 3 64 0>,
-				<&gpi_dma1 1 3 3 64 0>;
+			dmas = <&gpi_dma1 0 3 3>,
+				<&gpi_dma1 1 3 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se3_spi: spi@a8c000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa8c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -314,20 +316,20 @@
 			pinctrl-0 = <&qupv3_se3_spi_mosi_active>, <&qupv3_se3_spi_miso_active>,
 				<&qupv3_se3_spi_clk_active>, <&qupv3_se3_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se3_spi_sleep>;
-			dmas = <&gpi_dma1 0 3 1 64 0>,
-				<&gpi_dma1 1 3 1 64 0>;
+			dmas = <&gpi_dma1 0 3 1>,
+				<&gpi_dma1 1 3 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se4_i2c: i2c@a90000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa90000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -337,20 +339,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se4_i2c_sda_active>, <&qupv3_se4_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se4_i2c_sleep>;
-			dmas = <&gpi_dma1 0 4 3 64 2>,
-				<&gpi_dma1 1 4 3 64 2>;
+			dmas = <&gpi_dma1 0 4 3>,
+				<&gpi_dma1 1 4 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se4_spi: spi@a90000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa90000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -361,18 +363,18 @@
 			pinctrl-0 = <&qupv3_se4_spi_mosi_active>, <&qupv3_se4_spi_miso_active>,
 				<&qupv3_se4_spi_clk_active>, <&qupv3_se4_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se4_spi_sleep>;
-			dmas = <&gpi_dma1 0 4 1 64 2>,
-				<&gpi_dma1 1 4 1 64 2>;
+			dmas = <&gpi_dma1 0 4 1>,
+				<&gpi_dma1 1 4 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 		qupv3_se4_4uart: uart@a90000 {
-			compatible = "qcom,msm-geni-serial-hs";
+			compatible = "qcom,geni-uart", "qcom,msm-geni-serial-hs";
 			reg = <0xa90000 0x4000>;
 			reg-names = "se_phys";
 			interrupts-extended = <&intc GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -392,12 +394,12 @@
 		};
 
 		qupv3_se5_i2c: i2c@a94000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa94000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 358 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S5_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -407,20 +409,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se5_i2c_sda_active>, <&qupv3_se5_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se5_i2c_sleep>;
-			dmas = <&gpi_dma1 0 5 3 64 0>,
-				<&gpi_dma1 1 5 3 64 0>;
+			dmas = <&gpi_dma1 0 5 3>,
+				<&gpi_dma1 1 5 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se5_spi: spi@a94000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa94000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 358 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S5_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -431,20 +433,20 @@
 			pinctrl-0 = <&qupv3_se5_spi_mosi_active>, <&qupv3_se5_spi_miso_active>,
 				<&qupv3_se5_spi_clk_active>, <&qupv3_se5_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se5_spi_sleep>;
-			dmas = <&gpi_dma1 0 5 1 64 0>,
-				<&gpi_dma1 1 5 1 64 0>;
+			dmas = <&gpi_dma1 0 5 1>,
+				<&gpi_dma1 1 5 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se6_i2c: i2c@a98000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0xa98000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 363 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -454,20 +456,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se6_i2c_sda_active>, <&qupv3_se6_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se6_i2c_sleep>;
-			dmas = <&gpi_dma1 0 6 3 64 0>,
-				<&gpi_dma1 1 6 3 64 0>;
+			dmas = <&gpi_dma1 0 6 3>,
+				<&gpi_dma1 1 6 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se6_spi: spi@a98000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0xa98000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 363 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -478,8 +480,8 @@
 			pinctrl-0 = <&qupv3_se6_spi_mosi_active>, <&qupv3_se6_spi_miso_active>,
 				<&qupv3_se6_spi_clk_active>, <&qupv3_se6_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se6_spi_sleep>;
-			dmas = <&gpi_dma1 0 6 1 64 0>,
-				<&gpi_dma1 1 6 1 64 0>;
+			dmas = <&gpi_dma1 0 6 1>,
+				<&gpi_dma1 1 6 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
@@ -488,8 +490,10 @@
 
 	/* GPI Instance */
 	gpi_dma2: qcom,gpi-dma@800000  {
-		compatible = "qcom,gpi-dma";
-		#dma-cells = <5>;
+		compatible = "qcom,sm6350-gpi-dma", "qcom,gpi-dma";
+		#dma-cells = <3>;
+		dma-channels = <12>;
+		dma-channel-mask = <0x3e>;
 		reg = <0x800000  0x60000>;
 		reg-names = "gpi-top";
 		iommus = <&apps_smmu 0x436 0x0>;
@@ -533,12 +537,12 @@
 		status = "ok";
 
 		qupv3_se8_i2c: i2c@880000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x880000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 373 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -548,8 +552,8 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se8_i2c_sda_active>, <&qupv3_se8_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se8_i2c_sleep>;
-			dmas = <&gpi_dma2 0 0 3 64 2>,
-				<&gpi_dma2 1 0 3 64 2>;
+			dmas = <&gpi_dma2 0 0 3>,
+				<&gpi_dma2 1 0 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
@@ -559,7 +563,7 @@
 			compatible = "qcom,geni-i3c";
 			reg = <0x880000 0x4000>,
 				<0xecb000 0x10000>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -580,13 +584,13 @@
 		};
 
 		qupv3_se8_spi: spi@880000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x880000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 373 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -597,20 +601,20 @@
 			pinctrl-0 = <&qupv3_se8_spi_mosi_active>, <&qupv3_se8_spi_miso_active>,
 				<&qupv3_se8_spi_clk_active>, <&qupv3_se8_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se8_spi_sleep>;
-			dmas = <&gpi_dma2 0 0 1 64 2>,
-				<&gpi_dma2 1 0 1 64 2>;
+			dmas = <&gpi_dma2 0 0 1>,
+				<&gpi_dma2 1 0 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se9_i2c: i2c@884000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x884000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 583 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -620,8 +624,8 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se9_i2c_sda_active>, <&qupv3_se9_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se9_i2c_sleep>;
-			dmas = <&gpi_dma2 0 1 3 64 0>,
-				<&gpi_dma2 1 1 3 64 0>;
+			dmas = <&gpi_dma2 0 1 3>,
+				<&gpi_dma2 1 1 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
@@ -631,7 +635,7 @@
 			compatible = "qcom,geni-i3c";
 			reg = <0x884000 0x4000>,
 				<0xecc0000 0x10000>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -652,13 +656,13 @@
 		};
 
 		qupv3_se9_spi: spi@884000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x884000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 583 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -669,20 +673,20 @@
 			pinctrl-0 = <&qupv3_se9_spi_mosi_active>, <&qupv3_se9_spi_miso_active>,
 				<&qupv3_se9_spi_clk_active>, <&qupv3_se9_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se9_spi_sleep>;
-			dmas = <&gpi_dma2 0 1 1 64 0>,
-				<&gpi_dma2 1 1 1 64 0>;
+			dmas = <&gpi_dma2 0 1 1>,
+				<&gpi_dma2 1 1 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se10_i2c: i2c@888000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x888000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 584 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -692,20 +696,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se10_i2c_sda_active>, <&qupv3_se10_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se10_i2c_sleep>;
-			dmas = <&gpi_dma2 0 2 3 64 0>,
-				<&gpi_dma2 1 2 3 64 0>;
+			dmas = <&gpi_dma2 0 2 3>,
+				<&gpi_dma2 1 2 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se10_spi: spi@888000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x888000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 584 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -716,20 +720,20 @@
 			pinctrl-0 = <&qupv3_se10_spi_mosi_active>, <&qupv3_se10_spi_miso_active>,
 				<&qupv3_se10_spi_clk_active>, <&qupv3_se10_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se10_spi_sleep>;
-			dmas = <&gpi_dma2 0 2 1 64 0>,
-				<&gpi_dma2 1 2 1 64 0>;
+			dmas = <&gpi_dma2 0 2 1>,
+				<&gpi_dma2 1 2 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se11_i2c: i2c@88c000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x88c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 585 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S3_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -739,20 +743,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se11_i2c_sda_active>, <&qupv3_se11_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se11_i2c_sleep>;
-			dmas = <&gpi_dma2 0 3 3 64 0>,
-				<&gpi_dma2 1 3 3 64 0>;
+			dmas = <&gpi_dma2 0 3 3>,
+				<&gpi_dma2 1 3 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se11_spi: spi@88c000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x88c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 585 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S3_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -763,20 +767,20 @@
 			pinctrl-0 = <&qupv3_se11_spi_mosi_active>, <&qupv3_se11_spi_miso_active>,
 				<&qupv3_se11_spi_clk_active>, <&qupv3_se11_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se11_spi_sleep>;
-			dmas = <&gpi_dma2 0 3 1 64 0>,
-				<&gpi_dma2 1 3 1 64 0>;
+			dmas = <&gpi_dma2 0 3 1>,
+				<&gpi_dma2 1 3 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se12_i2c: i2c@890000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x890000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 586 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S4_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -786,20 +790,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se12_i2c_sda_active>, <&qupv3_se12_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se12_i2c_sleep>;
-			dmas = <&gpi_dma2 0 4 3 64 0>,
-				<&gpi_dma2 1 4 3 64 0>;
+			dmas = <&gpi_dma2 0 4 3>,
+				<&gpi_dma2 1 4 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se12_spi: spi@890000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x890000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 586 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S4_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -810,20 +814,20 @@
 			pinctrl-0 = <&qupv3_se12_spi_mosi_active>, <&qupv3_se12_spi_miso_active>,
 				<&qupv3_se12_spi_clk_active>, <&qupv3_se12_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se12_spi_sleep>;
-			dmas = <&gpi_dma2 0 4 1 64 0>,
-				<&gpi_dma2 1 4 1 64 0>;
+			dmas = <&gpi_dma2 0 4 1>,
+				<&gpi_dma2 1 4 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
 		};
 
 		qupv3_se13_i2c: i2c@894000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x894000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 587 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S5_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -833,20 +837,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se13_i2c_sda_active>, <&qupv3_se13_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se13_i2c_sleep>;
-			dmas = <&gpi_dma2 0 5 3 64 0>,
-				<&gpi_dma2 1 5 3 64 0>;
+			dmas = <&gpi_dma2 0 5 3>,
+				<&gpi_dma2 1 5 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se13_spi: spi@894000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x894000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 587 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S5_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -857,8 +861,8 @@
 			pinctrl-0 = <&qupv3_se13_spi_mosi_active>, <&qupv3_se13_spi_miso_active>,
 				<&qupv3_se13_spi_clk_active>, <&qupv3_se13_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se13_spi_sleep>;
-			dmas = <&gpi_dma2 0 5 1 64 0>,
-				<&gpi_dma2 1 5 1 64 0>;
+			dmas = <&gpi_dma2 0 5 1>,
+				<&gpi_dma2 1 5 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
@@ -866,38 +870,33 @@
 
 		/* HS UART Instance */
 		qupv3_se14_4uart: qcom,qup_uart@898000 {
-			compatible = "qcom,msm-geni-serial-hs";
+			compatible = "qcom,geni-uart", "qcom,msm-geni-serial-hs";
 			reg = <0x898000 0x4000>;
 			reg-names = "se_phys";
-			interrupts-extended = <&intc GIC_SPI 461 IRQ_TYPE_LEVEL_HIGH>,
-					<&tlmm 79 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			interrupts-extended = <&intc GIC_SPI 461 IRQ_TYPE_LEVEL_HIGH>;
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S6_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
 			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
 			<&aggre2_noc MASTER_QUP_2 &mc_virt  SLAVE_EBI1>;
-			pinctrl-names = "default", "active", "sleep", "shutdown";
-			pinctrl-0 = <&qupv3_se14_default_cts>, <&qupv3_se14_default_rts>,
-			<&qupv3_se14_default_tx>, <&qupv3_se14_default_rx>;
-			pinctrl-1 = <&qupv3_se14_cts>, <&qupv3_se14_rts>,
+			pinctrl-names = "default", "sleep";
+			pinctrl-0 = <&qupv3_se14_cts>, <&qupv3_se14_rts>,
 			<&qupv3_se14_tx>, <&qupv3_se14_rx>;
-			pinctrl-2 = <&qupv3_se14_cts>, <&qupv3_se14_rts>,
+			pinctrl-1 = <&qupv3_se14_cts>, <&qupv3_se14_rts>,
 			<&qupv3_se14_tx>, <&qupv3_se14_default_rx>;
-			pinctrl-3 = <&qupv3_se14_default_cts>, <&qupv3_se14_default_rts>,
-			<&qupv3_se14_default_tx>, <&qupv3_se14_default_rx>;
 			qcom,wakeup-byte = <0xFD>;
 			status = "disabled";
 		};
 
 		qupv3_se15_i2c: i2c@89c000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c", "qcom,i2c-geni";
 			reg = <0x89c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S7_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -907,20 +906,20 @@
 			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&qupv3_se15_i2c_sda_active>, <&qupv3_se15_i2c_scl_active>;
 			pinctrl-1 = <&qupv3_se15_i2c_sleep>;
-			dmas = <&gpi_dma2 0 7 3 64 0>,
-				<&gpi_dma2 1 7 3 64 0>;
+			dmas = <&gpi_dma2 0 7 3>,
+				<&gpi_dma2 1 7 3>;
 			dma-names = "tx", "rx";
 			status = "disabled";
 		};
 
 		qupv3_se15_spi: spi@89c000 {
-			compatible = "qcom,spi-geni";
+			compatible = "qcom,geni-spi", "qcom,spi-geni";
 			reg = <0x89c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk";
+			clock-names = "se";
 			clocks = <&gcc GCC_QUPV3_WRAP2_S7_CLK>;
 			interconnect-names = "qup-core", "qup-config", "qup-memory";
 			interconnects =
@@ -931,8 +930,8 @@
 			pinctrl-0 = <&qupv3_se15_spi_mosi_active>, <&qupv3_se15_spi_miso_active>,
 				<&qupv3_se15_spi_clk_active>, <&qupv3_se15_spi_cs_active>;
 			pinctrl-1 = <&qupv3_se15_spi_sleep>;
-			dmas = <&gpi_dma2 0 7 1 64 0>,
-				<&gpi_dma2 1 7 1 64 0>;
+			dmas = <&gpi_dma2 0 7 1>,
+				<&gpi_dma2 1 7 1>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
 			status = "disabled";
@@ -956,12 +955,12 @@
 		status = "ok";
 
 		qupv3_hub_i2c0: i2c@980000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x980000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 464 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S0_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -976,12 +975,12 @@
 		};
 
 		qupv3_hub_i2c1: i2c@984000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x984000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 465 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S1_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -996,12 +995,12 @@
 		};
 
 		qupv3_hub_i2c2: i2c@988000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x988000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 466 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S2_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1016,12 +1015,12 @@
 		};
 
 		qupv3_hub_i2c3: i2c@98c000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x98c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 467 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S3_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1036,12 +1035,12 @@
 		};
 
 		qupv3_hub_i2c4: i2c@990000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x990000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 468 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S4_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1056,12 +1055,12 @@
 		};
 
 		qupv3_hub_i2c5: i2c@994000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x994000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 469 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S5_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1076,12 +1075,12 @@
 		};
 
 		qupv3_hub_i2c6: i2c@998000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x998000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 470 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S6_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1096,12 +1095,12 @@
 		};
 
 		qupv3_hub_i2c7: i2c@99c000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x99c000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 471 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S7_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1116,12 +1115,12 @@
 		};
 
 		qupv3_hub_i2c8: i2c@9a0000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x9a0000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 472 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S8_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";
@@ -1136,12 +1135,12 @@
 		};
 
 		qupv3_hub_i2c9: i2c@9a4000 {
-			compatible = "qcom,i2c-geni";
+			compatible = "qcom,geni-i2c-master-hub", "qcom,i2c-geni";
 			reg = <0x9a4000 0x4000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <GIC_SPI 473 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "se-clk", "core-clk";
+			clock-names = "se", "core";
 			clocks = <&gcc GCC_QUPV3_I2C_S9_CLK>,
 				<&gcc GCC_QUPV3_I2C_CORE_CLK>;
 			interconnect-names = "qup-core", "qup-config";

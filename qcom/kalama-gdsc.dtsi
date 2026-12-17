@@ -107,6 +107,7 @@
 		compatible = "qcom,gdsc";
 		reg = <0xaf09000 0x4>;
 		regulator-name = "disp_cc_mdss_core_gdsc";
+		regulator-always-on;
 		proxy-supply = <&disp_cc_mdss_core_gdsc>;
 		qcom,gds-timeout = <1500>;
 		qcom,proxy-consumer-enable;
@@ -120,6 +121,7 @@
 		compatible = "qcom,gdsc";
 		reg = <0xaf0b000 0x4>;
 		regulator-name = "disp_cc_mdss_core_int2_gdsc";
+		regulator-always-on;
 		qcom,gds-timeout = <1500>;
 		qcom,support-hw-trigger;
 		qcom,retain-regs;
@@ -190,6 +192,7 @@
 		compatible = "qcom,gdsc";
 		reg = <0x19e000 0x4>;
 		regulator-name = "gcc_ufs_mem_phy_gdsc";
+		regulator-always-on;
 		qcom,gds-timeout = <1500>;
 		qcom,retain-regs;
 		qcom,support-cfg-gdscr;
@@ -200,6 +203,7 @@
 		compatible = "qcom,gdsc";
 		reg = <0x177004 0x4>;
 		regulator-name = "gcc_ufs_phy_gdsc";
+		regulator-always-on;
 		proxy-supply = <&gcc_ufs_phy_gdsc>;
 		qcom,gds-timeout = <1500>;
 		qcom,proxy-consumer-enable;
@@ -212,6 +216,7 @@
 		compatible = "qcom,gdsc";
 		reg = <0x139004 0x4>;
 		regulator-name = "gcc_usb30_prim_gdsc";
+		regulator-always-on;
 		proxy-supply = <&gcc_usb30_prim_gdsc>;
 		qcom,gds-timeout = <1500>;
 		qcom,proxy-consumer-enable;
@@ -242,6 +247,7 @@
 		compatible = "qcom,gdsc";
 		reg = <0x3d99108 0x4>;
 		regulator-name = "gpu_cc_cx_gdsc";
+		regulator-always-on;
 		hw-ctrl-addr = <&gpu_cc_cx_gdsc_hw_ctrl>;
 		qcom,no-status-check-on-disable;
 		qcom,clk-dis-wait-val = <8>;

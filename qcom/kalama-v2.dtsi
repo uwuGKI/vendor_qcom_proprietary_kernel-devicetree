@@ -161,3 +161,9 @@
 		};
 	};
 };
+
+/* Keep the VIDC clock table paired with the video CC revision. */
+&msm_vidc {
+	qcom,allowed-clock-rates = <240000000 338000000
+		366000000 444000000 533333333>;
+};

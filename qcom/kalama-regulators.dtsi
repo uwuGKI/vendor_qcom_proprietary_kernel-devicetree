@@ -720,6 +720,7 @@
 
 		L1E: pm_v6e_l1: regulator-pm-v6e-l1 {
 			regulator-name = "pm_v6e_l1";
+			regulator-always-on;
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <880000>;
 			regulator-max-microvolt = <912000>;
@@ -779,6 +780,7 @@
 
 		L3E: pm_v6e_l3: regulator-pm-v6e-l3 {
 			regulator-name = "pm_v6e_l3";
+			regulator-always-on;
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <1200000>;
 			regulator-max-microvolt = <1200000>;

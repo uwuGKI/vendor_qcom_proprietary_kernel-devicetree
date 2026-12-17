@@ -7,3 +7,8 @@
 	compatible = "qcom,kalama";
 	qcom,board-id = <0 0>;
 };
+
+#include <dt-bindings/clock/qcom,aop-qmp.h>
+#include <dt-bindings/clock/qcom,gpucc-kalama.h>
+#include "graphics/gpu/kalama-v2-gpu.dtsi"
+#include "graphics/gpu/kalama-v2-gpu-pwrlevels.dtsi"
