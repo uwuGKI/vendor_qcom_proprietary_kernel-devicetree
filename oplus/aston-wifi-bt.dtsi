@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Aston (OnePlus Ace 3 / 23801) Wi-Fi 7 (WCN7850 kiwi_v2) + Bluetooth DT
+ *
+ * Key 6.18 IOMMU / MHI adaptation:
+ *   cnss2 (pci_qcom.c:631) configures WCN7850 MHI IOVA window to
+ *   0xa0000000..0xafffffff (smmu_iova_start=0xa0000000, smmu_iova_len=0x10000000).
+ *   Mainline 6.18 iommu-dma ignores downstream qcom,iommu-dma-addr-pool and requires
+ *   standard PCI dma-ranges on &pcie0 so MHI ring/firmware IOVAs stay inside
+ *   0xa0000000..0xafffffff instead of top-down 0xfffff000.
+ */
+#include "../qcom/wlan/kalama-cnss.dtsi"
+#include "../qcom/bt/kalama-bt.dtsi"
+
+&pcie0 {
+	/* Note: &soc has #address-cells = <1>, so dma-ranges is 3 + 1 + 2 = 6 cells */
+	dma-ranges = <0x02000000 0x0 0xa0000000 0xa0000000 0x0 0x10000000>;
+	/delete-property/ qcom,drv-name;
+	/delete-property/ qcom,drv-supported;
+};
+
+&wlan {
+	chip_cfg@1 {
+		/delete-property/ qcom,wlan-cbc-enabled;
+	};
+};

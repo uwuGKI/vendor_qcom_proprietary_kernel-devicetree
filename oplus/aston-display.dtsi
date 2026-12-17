@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Aston (OnePlus Ace 3 / 12R, 23801 & 23861) SDE Display + BOE AA551 P 3 A0004 120Hz DSC CMD Panel + Pixelworks Iris7p
+ */
+#include <dt-bindings/iio/qcom,spmi-adc5-gen3-pmk8550.h>
+#include "../qcom/display/display/kalama-sde-display-mtp.dtsi"
+#include "../qcom/display/oplus/kalama-display-overlay-common.dtsi"
+#include "../qcom/display/oplus/aston-23801-display-kalama-overlay.dtsi"
+#include "../qcom/display/oplus/pxlw-iris7p-kalama-common.dtsi"
+#include "../qcom/display/oplus/pxlw-aston/dsi-panel-pxlw-iris7p.dtsi"
+
+/*
+ * Map continuous-splash framebuffer (0xb8000000..0xbab00000) as IOMMU_RESV_DIRECT
+ * into smmu_sde_unsec's default Linux 6.18 DMA domain at t=0.195s so active 120Hz
+ * ABL SDE DMA never triggers an arm-smmu context-fault IRQ storm before msm_drm.ko loads.
+ */
+&splash_memory {
+	no-map;
+	iommu-addresses = <&smmu_sde_unsec 0xb8000000 0x02b00000>;
+};
+
+&smmu_sde_unsec {
+	memory-region = <&splash_memory>;
+};
+
+/*
+ * Disable secure SDE SMMU CB (qcom,iommu-vmid = <0xa> is unsupported on mainline 6.18 arm-smmu)
+ * and DisplayPort (Aston is USB 2.0 High-Speed Type-C with CONFIG_DRM_MSM_DP disabled).
+ */
+&smmu_sde_sec {
+	status = "disabled";
+};
+
+&sde_dp {
+	status = "disabled";
+};
+
+&sde_rscc {
+	status = "disabled";
+};
+
+&mdss_mdp {
+	/delete-property/ clock-mmrm;
+	connectors = <&sde_dsi &sde_dsi1 &smmu_sde_unsec &sde_wb1 &sde_wb2>;
+};
+
+&sde_dsi {
+	qcom,dsi-default-panel = <&dsi_panel_AA551_P_3_A0004_dsc_cmd>;
+};

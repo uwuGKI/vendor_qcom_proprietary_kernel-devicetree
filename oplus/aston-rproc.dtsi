@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+/*
+ * Aston SM8550 Remoteproc (ADSP / CDSP / MPSS) mainline 6.18 PAS wiring.
+ */
+
+&firmware {
+	qcom_scm {
+		memory-region = <&system_cma>;
+	};
+};
+
+&soc {
+	rproc_pds: aston-rproc-pds {
+		compatible = "qcom,aston-rproc-pds";
+		#power-domain-cells = <1>;
+		lcx-supply = <&VDD_LPI_CX_LEVEL>;
+		lmx-supply = <&VDD_LPI_MX_LEVEL>;
+		cx-supply = <&VDD_CX_LEVEL>;
+		mxc-supply = <&VDD_MXC_LEVEL>;
+		nsp-supply = <&VDD_NSP_LEVEL>;
+		mss-supply = <&VDD_MODEM_LEVEL>;
+	};
+};
+
+&adsp_pas {
+	compatible = "qcom,sm8550-adsp-pas";
+	power-domains = <&rproc_pds 0>, <&rproc_pds 1>;
+	power-domain-names = "lcx", "lmx";
+	interrupts-extended = <&pdc 6 IRQ_TYPE_EDGE_RISING>,
+			      <&adsp_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
+			      <&adsp_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
+			      <&adsp_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
+			      <&adsp_smp2p_in 3 IRQ_TYPE_EDGE_RISING>,
+			      <&adsp_smp2p_in 7 IRQ_TYPE_EDGE_RISING>;
+};
+
+&cdsp_pas {
+	compatible = "qcom,sm8550-cdsp-pas";
+	power-domains = <&rproc_pds 2>, <&rproc_pds 3>, <&rproc_pds 4>;
+	power-domain-names = "cx", "mxc", "nsp";
+	interrupts-extended = <&intc GIC_SPI 578 IRQ_TYPE_EDGE_RISING>,
+			      <&cdsp_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
+			      <&cdsp_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
+			      <&cdsp_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
+			      <&cdsp_smp2p_in 3 IRQ_TYPE_EDGE_RISING>,
+			      <&cdsp_smp2p_in 7 IRQ_TYPE_EDGE_RISING>;
+};
+
+&modem_pas {
+	compatible = "qcom,sm8550-mpss-pas";
+	memory-region = <&mpss_mem &q6_mpss_dtb_mem &mpss_dsm_mem>;
+	power-domains = <&rproc_pds 2>, <&rproc_pds 5>;
+	power-domain-names = "cx", "mss";
+	interrupts-extended = <&intc GIC_SPI 264 IRQ_TYPE_EDGE_RISING>,
+			      <&modem_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
+			      <&modem_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
+			      <&modem_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
+			      <&modem_smp2p_in 3 IRQ_TYPE_EDGE_RISING>,
+			      <&modem_smp2p_in 7 IRQ_TYPE_EDGE_RISING>;
+};

@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * 23801 places all PMICs on SPMI0. The downstream SPMI1 node has no
+ * children and describes the same observer and channel windows as SPMI0.
+ * Do not probe a second standalone arbiter for these shared registers.
+ */
+&spmi1_bus {
+	status = "disabled";
+};
+
+/*
+ * 5.15 inferred two bytes for the five bits starting at bit 5. 6.18
+ * validates the range against reg before registering the whole SDAM.
+ * Keep the downstream bit field and the adjacent OCP log unchanged.
+ */
+&smb1510_present {
+	reg = <0x5d 0x2>;
+};
