@@ -29,8 +29,9 @@
 		};
 
 		pm8550b_gpios: pinctrl@8800 {
-			compatible = "qcom,pm8550b-gpio";
+			compatible = "qcom,pm8550b-gpio", "qcom,spmi-gpio";
 			reg = <0x8800>;
+			gpio-ranges = <&pm8550b_gpios 0 0 12>;
 			gpio-controller;
 			#gpio-cells = <2>;
 			interrupt-controller;
@@ -276,8 +277,9 @@
 		};
 
 		pm8550b_eusb2_repeater: eusb2-repeater@fd00 {
-			compatible = "qcom,pmic-eusb2-repeater";
+			compatible = "qcom,pm8550b-eusb2-repeater", "qcom,pmic-eusb2-repeater";
 			reg = <0xfd00>;
+			#phy-cells = <0>;
 		};
 	};
 };
